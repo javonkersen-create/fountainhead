@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Garden Cafe - Premium Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #333333;
+            --light-gray: #4d4d4d;
+            --white: #ffffff;
+            --cream: #f8f5f2;
+            --gold: #d4af37;
+            --light-gold: #f4e4b5;
+            --green: #2d5a27;
+            --light-green: #7a9d7e;
+            --shadow: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--medium-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--black);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 2rem;
+            font-weight: bold;
+            border: 2px solid var(--white);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-icon img {
+            width: 70px;
+            border-radius: 30px;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            color: var(--gold);
+        }
+
+        .logo-text p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--gold);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--gold);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .hero-btn:hover {
+            color: var(--black);
+        }
+
+        .hero-btn:hover:before {
+            left: 0;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--black);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--light-gray);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--black);
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .menu .section-title h2 {
+            color: var(--white);
+        }
+
+        .menu .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--light-gray);
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 30px;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item-header {
+            padding: 25px 25px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            padding: 20px 25px 25px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* Garden Section */
+        .garden {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .garden-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .garden h2 {
+            font-size: 3.2rem;
+            color: var(--green);
+            margin-bottom: 25px;
+        }
+
+        .garden p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--medium-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--gold);
+            margin-top: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+        }
+
+        .opening-hours {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .opening-hours p span {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.png" alt="">
+                </div>
+                <div class="logo-text">
+                    <h1>Luxe Garden</h1>
+                    <p>PREMIUM CAFE & DINING</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#garden">Garden</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h2>Experience Premium Dining in a Serene Garden Setting</h2>
+            <p>Immerse yourself in an elegant atmosphere where culinary excellence meets natural beauty. Luxe Garden Cafe offers a unique dining experience with carefully curated menus and a tranquil garden ambiance.</p>
+            <a href="#menu" class="hero-btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Luxe Garden</h2>
+                <p>Discover our commitment to excellence, from farm-to-table ingredients to impeccable service in an elegant garden setting.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxe Garden Cafe Interior">
+                </div>
+                
+                <div class="about-text">
+                    <h3>Where Elegance Meets Nature</h3>
+                    <p>Luxe Garden Cafe redefines the premium dining experience by blending sophisticated culinary arts with the serene beauty of nature. Our establishment is designed to provide an oasis of calm in the heart of the city.</p>
+                    <p>We pride ourselves on sourcing the finest ingredients, many from our own organic garden, to create dishes that are not only visually stunning but also rich in flavor and nutritional value.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Garden Fresh</h4>
+                                <p>Ingredients sourced from our organic garden</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-wine-glass-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Curated Selection</h4>
+                                <p>Finest wines and artisanal beverages</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Artisanal Cuisine</h4>
+                                <p>Handcrafted dishes by award-winning chefs</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Serene Ambiance</h4>
+                                <p>Tranquil garden setting for peaceful dining</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Menu</h2>
+                <p>Indulge in our carefully crafted selection of gourmet dishes, each prepared with the finest ingredients and artistic presentation.</p>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="breakfast">Breakfast</button>
+                <button class="category-btn" data-category="lunch">Lunch</button>
+                <button class="category-btn" data-category="dinner">Dinner</button>
+                <button class="category-btn" data-category="drinks">Drinks</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Breakfast Items -->
+                <div class="menu-item" data-category="breakfast">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Truffle Eggs Benedict</div>
+                        </div>
+                        <div class="menu-item-price">$28</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Poached eggs on artisanal sourdough with black truffle hollandaise, served with heirloom tomatoes and avocado.
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="breakfast">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">French Toast Royale</div>
+                        </div>
+                        <div class="menu-item-price">$24</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Brioche french toast with bourbon-maple syrup, fresh berries, chantilly cream, and edible flowers.
+                    </div>
+                </div>
+                
+                <!-- Lunch Items -->
+                <div class="menu-item" data-category="lunch">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Garden Harvest Salad</div>
+                        </div>
+                        <div class="menu-item-price">$26</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Fresh greens from our garden with roasted beets, goat cheese, candied walnuts, and pomegranate vinaigrette.
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="lunch">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Lobster Thermidor</div>
+                        </div>
+                        <div class="menu-item-price">$42</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Atlantic lobster with creamy brandy sauce, gruyère cheese, served with saffron risotto and asparagus.
+                    </div>
+                </div>
+                
+                <!-- Dinner Items -->
+                <div class="menu-item" data-category="dinner">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Wagyu Beef Tenderloin</div>
+                        </div>
+                        <div class="menu-item-price">$68</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        A5 Japanese Wagyu with truffle mashed potatoes, glazed heirloom carrots, and red wine reduction.
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="dinner">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Pan-Seared Scallops</div>
+                        </div>
+                        <div class="menu-item-price">$38</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Fresh sea scallops with cauliflower purée, pancetta, and pea tendrils in a lemon beurre blanc.
+                    </div>
+                </div>
+                
+                <!-- Drink Items -->
+                <div class="menu-item" data-category="drinks">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Signature Garden Spritz</div>
+                        </div>
+                        <div class="menu-item-price">$18</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        Prosecco, elderflower liqueur, fresh cucumber, mint, and edible flower garnish.
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="drinks">
+                    <div class="menu-item-header">
+                        <div>
+                            <div class="menu-item-name">Artisanal Coffee Flight</div>
+                        </div>
+                        <div class="menu-item-price">$22</div>
+                    </div>
+                    <div class="menu-item-desc">
+                        A tasting of three single-origin coffees with tasting notes and pairings.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garden Section -->
+    <section id="garden" class="garden section-padding">
+        <div class="container garden-content">
+            <h2>Our Serene Garden</h2>
+            <p>Step into our beautifully curated garden oasis, where every detail is designed to create a peaceful retreat from the city. Our outdoor space features lush greenery, flowering plants, and comfortable seating areas that allow you to dine surrounded by nature.</p>
+            <p>The garden is not only a place of beauty but also the source of many fresh ingredients used in our kitchen, ensuring the highest quality and sustainability in every dish we serve.</p>
+            <a href="#contact" class="hero-btn" style="color: var(--green); border-color: var(--green);">Visit Our Garden</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Luxe Garden Cafe</h3>
+                    <p>Experience premium dining in an elegant garden setting. Our commitment to excellence extends from our farm-to-table ingredients to our impeccable service.</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Location:</strong></p>
+                            <p>123 Premium Avenue<br>Garden District, City Center</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Reservations:</strong></p>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <div class="opening-hours">
+                        <p>Monday - Thursday <span>8:00 AM - 10:00 PM</span></p>
+                        <p>Friday - Saturday <span>8:00 AM - 11:00 PM</span></p>
+                        <p>Sunday <span>9:00 AM - 9:00 PM</span></p>
+                        <p style="margin-top: 20px; font-style: italic; color: var(--light-gold);">Reservations recommended for dinner service</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Garden Events</h3>
+                    <p>Host your special occasions in our beautiful garden setting. We offer private dining, wedding receptions, and corporate events with customized menus.</p>
+                    <p>Contact our events team to create a memorable experience in our serene garden oasis.</p>
+                    <a href="mailto:events@luxegarden.com" style="color: var(--gold); text-decoration: none; font-weight: 500;">events@luxegarden.com</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Luxe Garden Cafe. All rights reserved. | Premium Dining Experience</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .hero-btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Menu category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
